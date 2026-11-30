@@ -103,6 +103,16 @@ main section:not(.portada) .sobre{display:inline-block;width:fit-content;max-wid
 
 /* Indicador de progreso de lectura, fijo sobre la cabecera. */
 .project-scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--identity-yellow);z-index:100;transform:scaleX(0);transform-origin:left center;pointer-events:none}
+
+/* Vídeo de presentación: carga bajo demanda. */
+#video-presentacion[hidden],#video-presentacion [hidden]{display:none!important}
+#video-presentacion .video-presentacion-intro{max-width:48rem;margin-bottom:1.5rem}
+.video-presentacion-marco{width:min(100%,58rem);margin-inline:auto;aspect-ratio:16/9;background:#213b40;border-radius:12px;overflow:hidden}
+.video-presentacion-marco video{display:block;width:100%;height:100%;background:#000}
+.video-presentacion-play{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.8rem;border:0;color:#fff;background:linear-gradient(145deg,#315e63,#20393e);font:inherit;font-weight:700;font-size:clamp(1rem,2.4vw,1.5rem);cursor:pointer;padding:1rem}
+.video-presentacion-play:hover{background:#315e63}.video-presentacion-play:focus-visible{outline:3px solid #f0d0a5;outline-offset:-6px}
+.video-presentacion-icon{display:grid;place-items:center;width:clamp(3rem,8vw,5rem);aspect-ratio:1;border:2px solid #fff;border-radius:50%;padding-left:.15em;font-size:1.4em}
+.video-presentacion-play small{font-size:.82rem;font-weight:400}
 </style>
 </head>
 <body id="inici"><div class="project-scroll-progress" aria-hidden="true"></div><a class="skip" href="#principal">Saltar al contenido</a>
@@ -110,6 +120,15 @@ main section:not(.portada) .sobre{display:inline-block;width:fit-content;max-wid
 <main id="principal">
 <section class="portada" aria-labelledby="titulo-portada"><div class="hero-sticky"><h1 id="titulo-portada"><span class="hero-line"><span class="hero-highlight hero-yellow">Competencias</span> <span class="hero-connector">de</span></span> <span class="hero-line"><span class="hero-highlight hero-lilac">Cultura Democrática</span></span> <span class="hero-line hero-last"><span class="hero-connector">en</span> <span class="hero-highlight hero-mint">Educación Primaria</span></span></h1><a class="hero-scroll" href="#projecte">Descubrir el proyecto <span aria-hidden="true">↓</span></a></div></section>
 <section id="projecte" class="doble"><div><p class="sobre">El proyecto</p><h2>La educación democrática desde la infancia</h2></div><div><p>La democracia no es una realidad acabada, sino una construcción social que requiere de una ciudadanía crítica, participativa y comprometida. La educación desempeña un papel fundamental en esta construcción, y debe hacerlo desde la infancia, reconociendo a los niños y las niñas como ciudadanos de pleno derecho, capaces de interpretar la realidad social, convivir en la diversidad y participar en su transformación.</p><p>El proyecto <em>Competencias de Cultura Democrática en Educación Primaria</em> (CCD-EP) investiga cómo se desarrollan estas competencias a lo largo de la educación primaria y cómo se abordan en la formación inicial del profesorado. Su finalidad es generar conocimiento y propuestas educativas que permitan avanzar hacia una educación democrática, crítica, inclusiva y comprometida con la transformación social.</p><p>A partir del Marco de Referencia de las Competencias para una Cultura Democrática del Consejo de Europa y de los resultados de investigaciones anteriores, el proyecto se articula en cuatro ámbitos fundamentales para la educación democrática.</p></div></section>
+<section id="video-presentacion" aria-labelledby="titulo-video-presentacion" hidden>
+<p class="sobre">El proyecto en imágenes</p>
+<h2 id="titulo-video-presentacion">Conoce el proyecto</h2>
+<p class="video-presentacion-intro">Descubre en menos de dos minutos qué investigamos y cuáles son nuestros cuatro ámbitos de estudio.</p>
+<div class="video-presentacion-marco"><button class="video-presentacion-play" type="button" aria-label="Reproducir el vídeo de presentación del proyecto"><span class="video-presentacion-icon" aria-hidden="true">▶</span><span>Ver vídeo de presentación</span><small>1 min 48 s</small></button><video controls playsinline preload="none" hidden aria-label="Vídeo de presentación del proyecto CCD-EP"><source data-src="./ccd-ep-presentacion.mp4" type="video/mp4">Tu navegador no admite la reproducción de vídeo.</video></div>
+</section>
+<script>
+(()=>{const section=document.getElementById('video-presentacion');if(!section)return;const video=section.querySelector('video'),source=video.querySelector('source'),button=section.querySelector('button');const url=new URL(source.dataset.src,document.baseURI);fetch(url,{method:'HEAD',cache:'no-cache'}).then(response=>{if(response.ok&&/video\/mp4|application\/octet-stream/i.test(response.headers.get('content-type')||''))section.hidden=false;}).catch(()=>{});button.addEventListener('click',()=>{source.src=url.href;button.hidden=true;video.hidden=false;video.load();video.play().catch(()=>{});video.focus();},{once:true});})();
+</script>
 <section id="ambits"><p class="sobre">Líneas de investigación</p><h2>Cuatro ámbitos de estudio</h2><div class="ambits">
 <article><b aria-hidden="true">◐</b><h3>Pensamiento crítico</h3><p>¿Cómo decide el alumnado si una información es fiable? Estudiamos cómo interpreta los problemas sociales, contrasta perspectivas y fundamenta sus opiniones.</p><a class="enlace-grupo" href="#grupo-1">Ver el equipo de este ámbito</a></article>
 <article><b aria-hidden="true">◓</b><h3>Visibilización de la diversidad y perspectiva de género</h3><p>¿Quién aparece en los relatos que llegan al aula? Nos interesa qué personas y colectivos adquieren visibilidad y cómo identifica el alumnado los estereotipos y las desigualdades.</p><a class="enlace-grupo" href="#grupo-2">Ver el equipo de este ámbito</a></article>
