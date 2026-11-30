@@ -109,6 +109,13 @@ main section:not(.portada) .sobre{display:inline-block;width:fit-content;max-wid
 #video-presentacion{width:100%;margin:clamp(1.25rem,2.4vw,2rem) 0 0;aspect-ratio:16/9;background:#152b2f;border-radius:6px;overflow:hidden}
 #video-presentacion video{display:block;width:100%;height:100%;object-fit:contain;background:#152b2f}
 @media(max-width:720px){#projecte.projecte-amb-video{grid-template-columns:minmax(0,1fr);gap:1.5rem}#video-presentacion{margin-top:1.25rem;border-radius:5px}}
+/* Equilibrio vertical del texto y el vídeo en pantallas amplias. */
+@media(min-width:1000px){
+  #projecte.projecte-amb-video{align-items:stretch}
+  #projecte .projecte-text{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;min-width:0}
+  #projecte .projecte-text p{line-height:1.78;margin:0}
+}
+
 </style>
 </head>
 <body id="inici"><div class="project-scroll-progress" aria-hidden="true"></div><a class="skip" href="#principal">Saltar al contenido</a>
