@@ -1,0 +1,8 @@
+---
+import { renderPage } from '../localise.js';
+
+export function getStaticPaths() {
+  return ['ca', 'en'].map(language => ({ params: { language } }));
+}
+---
+<Fragment set:html={renderPage(Astro.params.language)} />
