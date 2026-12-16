@@ -10,6 +10,10 @@
 #universidades > ul.universidades {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row;}
 #universidades > ul.universidades > li {min-width:0;}
 #universidades .universidades a {min-width:0;overflow-wrap:anywhere;}
+#universidades .universidades .ulpgc-logo {padding-inline:0;grid-template-columns:minmax(0,1fr);overflow:clip;}
+#universidades .ulpgc-logo img {max-width:224px;transform:scale(1.05);}
+#universidades .ulpgc-logo span {padding-inline:.85rem;}
+@media (max-width:900px) {#universidades .ulpgc-logo span {padding-inline:.45rem;}}
 @media (max-width:600px) {#universidades > ul.universidades {grid-template-columns:repeat(2,minmax(0,1fr));}}
 .portada h1{max-width:20ch;font-size:clamp(2rem,5.6vw,6rem);letter-spacing:-.04em;line-height:1.08}.portada h1 .hero-primary{display:block;color:#f0d0a5}
 @media(max-width:720px){.portada h1{font-size:clamp(1.8rem,7.5vw,3.8rem)}}
@@ -164,7 +168,7 @@ footer{flex-wrap:wrap}
 <li><a href="https://www.uma.es/"><img src="./universidades/uma.png" loading="lazy" alt=""><span>Universidad de Málaga</span></a></li>
 <li><a href="https://www.ujaen.es/"><img src="./universidades/uja.png" loading="lazy" alt=""><span>Universidad de Jaén</span></a></li>
 <li><a href="https://www.unizar.es/"><img src="./universidades/unizar.png" loading="lazy" alt=""><span>Universidad de Zaragoza</span></a></li>
-<li><a href="https://www.ulpgc.es/"><img src="./universidades/ulpgc-horizontal.png" loading="lazy" alt=""><span>Universidad de Las Palmas de Gran Canaria</span></a></li>
+<li><a class="ulpgc-logo" href="https://www.ulpgc.es/"><img src="./universidades/ulpgc-horizontal.png" loading="lazy" alt=""><span>Universidad de Las Palmas de Gran Canaria</span></a></li>
 <li><a href="https://www.uvic.cat/"><img src="./universidades/uvic.png" loading="lazy" alt=""><span>Universitat de Vic – Universitat Central de Catalunya</span></a></li>
 <li><a href="https://www.unir.net/"><img src="./universidades/unir.png" loading="lazy" alt=""><span>Universidad Internacional de La Rioja</span></a></li>
 <li><a href="https://www.uji.es/"><img src="./universidades/uji.png" loading="lazy" alt=""><span>Universitat Jaume I</span></a></li>
